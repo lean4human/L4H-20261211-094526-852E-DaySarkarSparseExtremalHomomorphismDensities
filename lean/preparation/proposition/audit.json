@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural vertex count includes zero, where there is one simple graph on the empty type. Nonempty graphs may have isolated vertices or multiple components.",
+      "clause": "fixed-pattern",
+      "conclusion": "All later density computations use the same pattern. The threshold may therefore depend on the pattern and the required error.",
+      "definitions": "A labelling identifies any finite pattern vertex set with the finite ordinal of its order. The adjacency relation is symmetric and irreflexive.",
+      "dependencies": "Relabelling induces a bijection of homomorphisms and of admissible colourings. These bijections preserve the densities.",
+      "hypotheses": "The manuscript takes an arbitrary pattern and fixes it throughout the limit. It requires neither connectedness nor absence of isolated vertices.",
+      "nonvacuity": "Each permitted vertex count admits the edgeless pattern. The statement also ranges over patterns with edges, including the complete graph on two vertices.",
+      "quantifiers": "Lean quantifies over every natural vertex count and every simple graph on the corresponding finite vertex set. This quantifier precedes all thresholds and densities.",
+      "scope_and_credit": "Section Five fixes a labelled pattern and Conjecture Three quantifies over all such graphs. The simple graph encoding respects the authors’ scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host with one vertex gives a legitimate point at zero edge density. Density one is reached through closure along the complete host sequence.",
+      "clause": "closed-host-profile",
+      "conclusion": "The resulting set is the Euclidean closure of the normalized point set in a pair of real numbers, as specified by the manuscript.",
+      "definitions": "Each undirected edge contributes two ordered adjacent pairs. The second subtype counts all adjacency-preserving functions. The denominators are the square of host order and the host order raised to the pattern order.",
+      "dependencies": "Section Two supplies the adjacency-preserving homomorphism definition. Section Five uses the edge normalization and Euclidean closure.",
+      "hypotheses": "Host order is positive, so both normalizing powers are positive. Labelled hosts enumerate the same coordinate pairs as unlabelled hosts because relabelling preserves both counts.",
+      "nonvacuity": "Every positive host order has an edgeless graph. Sequences of cliques padded with isolated vertices supply limit points throughout the allowed density range.",
+      "quantifiers": "For the fixed pattern the set ranges over every positive natural host order and every finite simple host at that order, then takes the closure.",
+      "scope_and_credit": "This clause formalizes the Day–Sarkar profile over unrestricted hosts. It retains both injective maps and allowed identifications of nonadjacent pattern vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the density domain have profile points. At the upper endpoint they arise as limits of complete hosts.",
+      "clause": "upper-profile-boundary",
+      "conclusion": "The function gives the unrestricted upper profile boundary at the chosen density. The slice is taken after closure, in the order specified in the source.",
+      "definitions": "The real supremum picks the upper edge of a vertical slice of the Euclidean profile.",
+      "dependencies": "The real supremum is used on a bounded nonempty slice in the stated domain. The preceding closure construction supplies the profile used in the slice.",
+      "hypotheses": "The manuscript discusses densities in the closed unit interval. The conclusion uses that domain. The auxiliary Lean function has a total real argument type.",
+      "nonvacuity": "A sequence of cliques of asymptotically square-root relative size, padded with isolated vertices, supplies a point at each density. The profile ordinates are bounded by one.",
+      "quantifiers": "At each permitted real density, Lean fixes the first coordinate and takes the supremum over all second coordinates in the closed profile at that density.",
+      "scope_and_credit": "This is the boundary function of Section Five on printed page thirteen, where the paper defines the full profile before the restricted three-class optimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the yellow class vanishes and the family is a quasi-star. At parameter one red vanishes and the family is a quasi-clique. Zero-size classes are allowed.",
+      "clause": "three-class-proportions",
+      "conclusion": "The three nonnegative proportions sum to one and are the weights used by the finite sum. The limiting edge density is the yellow square plus twice red minus the red square.",
+      "definitions": "Yellow is the square root of density multiplied by the parameter. Red is one minus the square root of one minus the product of density and one minus the parameter squared. Blue is that latter square root minus yellow.",
+      "dependencies": "Section Two on printed page four gives these proportions and the edge-count scaling. The target uses the real square root and ordinary real arithmetic.",
+      "hypotheses": "Both inputs belong to the closed unit interval. The second radicand equals one minus density plus density times the parameter squared, so it is nonnegative and bounds the square of yellow from above.",
+      "nonvacuity": "For each permitted input the weights partition a unit total. Rounding vertex counts with a bounded discrepancy yields nonempty finite hosts of growing order.",
+      "quantifiers": "For each fixed real edge density and each fixed parameter in the unit interval, the three limiting proportions are determined by those two inputs.",
+      "scope_and_credit": "The construction is the three-class family of Day and Sarkar. Its use in the target supplies the restricted family for Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vanishing weights are handled by the product itself. With an empty pattern there is a single empty assignment whose empty product is one.",
+      "clause": "three-class-limit",
+      "conclusion": "The sum of products over admissible assignments equals the normalized homomorphism limit in Lemma One. Each product groups as the three source weights raised to their respective colour multiplicities.",
+      "definitions": "Classes zero, one and two are red, yellow and blue. The integer pair sum bound allows red with any class and yellow with itself. It excludes blue with yellow and blue with itself.",
+      "dependencies": "Section Two defines the normalized homomorphism limit. Lemma One in Section Three indexes the same assignments by fractional weights zero, one half and one, here doubled to integers.",
+      "hypotheses": "The host is loopless. Assignments contribute the product of their vertex weights in the limiting count. Collisions on an edge within a clique class have lower order in host size.",
+      "nonvacuity": "The all-yellow assignment is always admissible and is strictly positive at parameter one for any positive density. Other admissible products are nonnegative.",
+      "quantifiers": "For the fixed pattern and fixed admissible density and parameter, Lean enumerates every assignment of pattern vertices to the three classes and tests every pattern edge.",
+      "scope_and_credit": "The finite sum gives the value at fixed parameters, as in the density computation credited to Day and Sarkar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes zero and one for the class parameter. In particular the endpoint value at one is present even where an interior parameter gives a larger value.",
+      "clause": "full-parameter-supremum",
+      "conclusion": "This supremum is the optimized three-class density on printed page fourteen. Substitution of Lemma One replaces the limiting count by the equal finite-sum value.",
+      "definitions": "The real set used for the supremum is the image of the parameter interval under the finite weighting formula, with membership recorded by an existential parameter and equality.",
+      "dependencies": "The source defines the restricted optimum as a supremum and the same-paper density lemma supplies the function evaluated inside it.",
+      "hypotheses": "The optimization has precisely the closed parameter restriction in the manuscript. The density argument is restricted to the intended domain by the conclusion.",
+      "nonvacuity": "The image is nonempty because it contains the parameter-one value. The finite sum is a homomorphism density in the unit interval, so its image is bounded.",
+      "quantifiers": "The supremum ranges over every parameter in the closed unit interval separately at each fixed density.",
+      "scope_and_credit": "The clause concerns the value of an optimum. The existence of a monotone selection of maximizing parameters is the authors’ separate Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient at density zero is outside the test. Allowing density one as an endpoint of the domain does not change the limit at zero.",
+      "clause": "positive-density-limit",
+      "conclusion": "The asserted quotient tends to one as the edge density approaches zero from the positive side. This is the direction and strength of asymptotic equivalence in Conjecture Three.",
+      "definitions": "The ordinary quotient has the unrestricted upper boundary in the numerator and the best three-class density in the denominator. The absolute error is measured against one.",
+      "dependencies": "This assertion uses both computed extremal functions and the usual epsilon–delta characterization of the right-hand real limit.",
+      "hypotheses": "The test uses positive densities, making the denominator strictly positive by inclusion of the all-yellow quasi-clique endpoint in the parameter supremum.",
+      "nonvacuity": "Any positive threshold admits positive densities below it in the domain. At each of them the denominator is positive, including when the pattern has no vertices.",
+      "quantifiers": "For each fixed pattern every positive error receives a positive threshold which works simultaneously for every positive density at most one and below that threshold.",
+      "scope_and_credit": "The original attribution is Day and Sarkar, first preprint, Section Five, printed page fourteen, Conjecture Three. The universal equality at all densities belongs to Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint parameter one remains admissible for all allowed densities. A zero-order pattern gives the empty product one and requires no choice of a vertex.",
+      "clause": "domain-and-denominator",
+      "conclusion": "The endpoint contribution is strictly positive, and the bounded supremum is at least that value. Consequently the quotient used by the target has the manuscript’s ordinary real meaning.",
+      "definitions": "The parameter-one value uses the quasi-clique class proportions and the all-yellow assignment. Its product is the square root of the density raised to the pattern order.",
+      "dependencies": "The witness follows from the class proportions of Section Two, the admissible products of Lemma One and the inclusive parameter supremum of Section Five.",
+      "hypotheses": "The displayed hypotheses keep every relevant density in the positive part of the closed unit interval. Denominator positivity follows from these hypotheses.",
+      "nonvacuity": "For each positive density the three-class supremum bounds a positive value from below, making the limit criterion a ratio of positive-denominator densities.",
+      "quantifiers": "The fixed pattern and error precede the threshold, and the density condition then ranges over all positive inputs in the allowed domain below that threshold.",
+      "scope_and_credit": "This verifies the domain and denominator for the manuscript’s restatement of Conjecture Three, whose author credit remains with Day and Sarkar.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1846e88bc4918798f4b9fc2670a094fcf34db7b398edc28dd3b99a87a368e1d2",
+  "repository": "lean4human/L4H-20261211-094526-852E-DaySarkarSparseExtremalHomomorphismDensities",
+  "reviewer_operation": "site-review-uEytRQUpBYMg6X2Zu8lSD4fEntezuZ08z4qs79cI3RQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean fragments cover the arbitrary fixed pattern, the two normalized coordinates over all positive finite host orders, Euclidean closure, the upper slice boundary, the three-class proportions and edge rules, the exact limiting density formula, the full parameter supremum and the positive-density limit. Section Two and Lemma One justify the definitions and Section Five gives the profile and original conjecture. The ratio is meaningful for every positive edge density by the quasi-clique endpoint. The target preserves the original graph and density quantifiers, and it omits the distinct assertions about exact equality at all densities and monotone maximizer selection.",
+  "source_digest": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980",
+  "target_id": "proposition"
+}

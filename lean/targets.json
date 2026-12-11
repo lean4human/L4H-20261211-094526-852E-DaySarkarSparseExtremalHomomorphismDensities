@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094526-852E-DaySarkarSparseExtremalHomomorphismDensities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, let $\\operatorname{hom}(G,H)$ count all adjacency-preserving maps from $V(G)$ to $V(H)$. Let $\\mathcal H$ be the class of all nonempty finite simple graphs. Define the profile\n$$P(G)=\\overline{\\left\\{\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G,H)}{n^v}\\right):H\\in\\mathcal H,\\ n=|V(H)|\\right\\}}.$$\nFor $\\beta\\in[0,1]$, define the upper profile boundary by\n$$f(G,\\beta)=\\sup\\{u\\in\\mathbb R:(\\beta,u)\\in P(G)\\}.$$\n\nFor $\\beta,q\\in[0,1]$, let $T_n^e(q)$, with $e=\\beta n^2/2$, be the asymptotic three-class graph family with yellow, red and blue vertex proportions\n$$y=\\sqrt\\beta\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt\\beta\\,q.$$\nThe yellow and red classes span cliques, the blue class is independent, and the red class is joined completely to each other class. There are no yellow-to-blue edges. Rounding the class sizes to integers does not affect the limiting density\n$$t(G,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G,T_n^e(q))}{n^v}.$$\nEquivalently, by Lemma One of the source, set $w_0=r$, $w_1=y$ and $w_2=b$. Then this limit equals\n$$D_G(\\beta,q)=\\sum_{\\substack{c:V(G)\\to\\{0,1,2\\}\\\\ c(i)+c(j)\\le 2\\quad(\\forall\\,ij\\in E(G))}}\\ \\prod_{i\\in V(G)}w_{c(i)}.$$\nDefine the optimized three-class density\n$$f_T(G,\\beta)=\\sup_{0\\le q\\le 1}D_G(\\beta,q).$$\n\nDay and Sarkar's Conjecture Three asserts that, for every such graph $G$,\n$$\\lim_{\\beta\\to0^+}\\frac{f(G,\\beta)}{f_T(G,\\beta)}=1.$$",
+          "title": "Day–Sarkar conjecture on sparse extremal homomorphism densities",
+          "value": "Determines whether the three-class family captures the exact leading asymptotic value of the unrestricted upper homomorphism-density profile for every finite pattern graph at small positive edge density."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意具有 $v$ 个顶点的有限带标号简单图。对每个具有 $n$ 个顶点、$e(H)$ 条边的非空有限简单宿主图 $H$，记 $\\operatorname{hom}(G,H)$ 为从 $V(G)$ 到 $V(H)$ 保持邻接关系的全部映射的数目。令 $\\mathcal H$ 为所有非空有限简单图组成的类。定义密度轮廓\n$$P(G)=\\overline{\\left\\{\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G,H)}{n^v}\\right):H\\in\\mathcal H,\\ n=|V(H)|\\right\\}}.$$\n对 $\\beta\\in[0,1]$，定义上轮廓边界\n$$f(G,\\beta)=\\sup\\{u\\in\\mathbb R:(\\beta,u)\\in P(G)\\}.$$\n\n对 $\\beta,q\\in[0,1]$，令 $e=\\beta n^2/2$，并考虑渐近三类图族 $T_n^e(q)$。黄、红、蓝三类顶点的比例分别为\n$$y=\\sqrt\\beta\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt\\beta\\,q.$$\n黄类和红类各自构成团，蓝类为独立集，且红类与其余两类分别完全相连。黄类与蓝类之间无边。将各类顶点数舍入为整数不影响极限密度\n$$t(G,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G,T_n^e(q))}{n^v}.$$\n由原文引理一，令 $w_0=r$、$w_1=y$、$w_2=b$，这个极限等于\n$$D_G(\\beta,q)=\\sum_{\\substack{c:V(G)\\to\\{0,1,2\\}\\\\ c(i)+c(j)\\le 2\\quad(\\forall\\,ij\\in E(G))}}\\ \\prod_{i\\in V(G)}w_{c(i)}.$$\n定义三类图族的最优密度\n$$f_T(G,\\beta)=\\sup_{0\\le q\\le 1}D_G(\\beta,q).$$\n\nDay 与 Sarkar 的猜想三断言，对每个这样的图 $G$，\n$$\\lim_{\\beta\\to0^+}\\frac{f(G,\\beta)}{f_T(G,\\beta)}=1.$$",
+          "title": "Day–Sarkar 关于稀疏极值同态密度的猜想",
+          "value": "确定在小正边密度下，三类图族能否对每个有限模式图给出全部宿主图同态密度上轮廓边界的精确渐近主项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Nicholas Day",
+          "Amites Sarkar"
+        ],
+        "locator": "Section Five, printed page fourteen of the first preprint, Conjecture Three. The profile and its upper boundary are defined on printed page thirteen, the three-class optimum on page fourteen, the graph construction in Section Two on page four, and the density formula in Lemma One of Section Three on page five.",
+        "path": "README.md",
+        "prior_credit": "Day and Sarkar posed the conjecture in their first preprint in 2019. Their Section Four attributes the order-of-magnitude estimate for sparse extremal graph counts to Janson, Oleszkiewicz and Ruciński.",
+        "revision": "82f1765aac2d9e6db40ed9dfe26d3c8407012804",
+        "sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980"
+      },
+      "state": "preparing",
+      "target_digest": "375d8ca61ddc81855563260072617f6b13d11675040c01567fe08986b311ee88"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "确定在小正边密度下，三类图族能否对每个有限模式图给出全部宿主图同态密度上轮廓边界的精确渐近主项。"
         }
       },
+      "review": {
+        "boundary_cases": "The density approaches zero from above. The endpoint one is allowed in the density domain, and both parameter endpoints are included. Empty and edgeless patterns have density one under both definitions.",
+        "correspondence": {
+          "conclusion": "For each fixed pattern the unrestricted upper boundary divided by the best three-class density tends to one as positive edge density tends to zero.",
+          "correspondence": "Relabelling preserves both normalized coordinates. The ordered adjacency count is twice the edge count, and doubling the fractional weights preserves the source adjacency test and its weighted sum.",
+          "definitions": "Section Two defines homomorphisms and the three-class graphs. Lemma One identifies the density limit with a finite weighting sum. Section Five defines the closed profile and both extremal functions.",
+          "hypotheses": "The pattern is fixed and finite, with no connectedness or degree condition. Hosts are finite and of positive order. The limit uses positive edge densities and optimizes the parameter on the full closed unit interval.",
+          "reviewer": "site-review-uEytRQUpBYMg6X2Zu8lSD4fEntezuZ08z4qs79cI3RQ",
+          "scope": "The target captures the separately numbered sparse asymptotic conjecture of Day and Sarkar. The all-density value equality and monotonicity of an optimizing parameter are distinct assertions in the same section.",
+          "source_statement": "Conjecture Three on printed page fourteen of the first preprint asks for asymptotic equivalence of the upper profile boundary and the optimized three-class density for every labelled graph."
+        },
+        "dependencies": "The correspondence uses the original definitions, Lemma One and the Section Five profile. The frozen Lean code imports Mathlib for simple graphs, finite sums, the Euclidean topology, square roots and real suprema.",
+        "domains": "Pattern and host vertex sets are finite. Positive host order makes the normalizations defined. The profile lies in the real plane, and admissible densities and class parameters lie in the closed real unit interval.",
+        "evidence": {
+          "audit_sha256": "5be9936f7bd2b1529c66fed663eeceec8fb3a7626287e7a25d20dacb30c3fce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1846e88bc4918798f4b9fc2670a094fcf34db7b398edc28dd3b99a87a368e1d2"
+        },
+        "nonvacuity": "At each positive density the quasi-clique endpoint supplies a positive all-yellow contribution, and limiting quasi-cliques supply points of the same edge density to the profile. Every positive threshold permits positive densities below it.",
+        "preparer": "site-publication-82f1765aac2d9e6db40ed9dfe26d3c8407012804",
+        "reviewer": "site-review-uEytRQUpBYMg6X2Zu8lSD4fEntezuZ08z4qs79cI3RQ",
+        "source_sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980",
+        "target_digest": "375d8ca61ddc81855563260072617f6b13d11675040c01567fe08986b311ee88"
+      },
       "source": {
         "authors": [
           "A. Nicholas Day",
@@ -35,7 +59,7 @@
         "revision": "82f1765aac2d9e6db40ed9dfe26d3c8407012804",
         "sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "375d8ca61ddc81855563260072617f6b13d11675040c01567fe08986b311ee88"
     }
   }

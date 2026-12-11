@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite labelled simple graph on $v$ vertices.",
+      "id": "fixed-pattern",
+      "lean_fragment": "    ∀ (v : ℕ) (G : SimpleGraph (Fin v)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, let $\\operatorname{hom}(G,H)$ count all adjacency-preserving maps from $V(G)$ to $V(H)$. Let $\\mathcal H$ be the class of all nonempty finite simple graphs. Define the profile\n$$P(G)=\\overline{\\left\\{\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G,H)}{n^v}\\right):H\\in\\mathcal H,\\ n=|V(H)|\\right\\}}.$$",
+      "id": "closed-host-profile",
+      "lean_fragment": "      let profile : Set (ℝ × ℝ) :=\n        closure {p : ℝ × ℝ | ∃ n : ℕ, 0 < n ∧ ∃ H : SimpleGraph (Fin n),\n          p = ((Nat.card {ij : Fin n × Fin n // H.Adj ij.1 ij.2} : ℝ) / (n : ℝ)^2,\n            (Nat.card {h : Fin v → Fin n // ∀ i j, G.Adj i j → H.Adj (h i) (h j)} : ℝ) /\n              (n : ℝ)^v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\beta\\in[0,1]$, define the upper profile boundary by\n$$f(G,\\beta)=\\sup\\{u\\in\\mathbb R:(\\beta,u)\\in P(G)\\}.$$",
+      "id": "upper-profile-boundary",
+      "lean_fragment": "      let f : ℝ → ℝ := fun beta => sSup {t : ℝ | (beta, t) ∈ profile}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\beta,q\\in[0,1]$, let $T_n^e(q)$, with $e=\\beta n^2/2$, be the asymptotic three-class graph family with yellow, red and blue vertex proportions\n$$y=\\sqrt\\beta\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt\\beta\\,q.$$",
+      "id": "three-class-proportions",
+      "lean_fragment": "        let y : ℝ := Real.sqrt beta * q\n        let r : ℝ := 1 - Real.sqrt (1 - beta * (1 - q^2))\n        let b : ℝ := Real.sqrt (1 - beta * (1 - q^2)) - Real.sqrt beta * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The yellow and red classes span cliques, the blue class is independent, and the red class is joined completely to each other class. There are no yellow-to-blue edges. Rounding the class sizes to integers does not affect the limiting density\n$$t(G,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G,T_n^e(q))}{n^v}.$$\nEquivalently, by Lemma One of the source, set $w_0=r$, $w_1=y$ and $w_2=b$. Then this limit equals\n$$D_G(\\beta,q)=\\sum_{\\substack{c:V(G)\\to\\{0,1,2\\}\\\\ c(i)+c(j)\\le 2\\quad(\\forall\\,ij\\in E(G))}}\\ \\prod_{i\\in V(G)}w_{c(i)}.$$",
+      "id": "three-class-limit",
+      "lean_fragment": "      let tDensity : ℝ → ℝ → ℝ := fun beta q =>\n        let y : ℝ := Real.sqrt beta * q\n        let r : ℝ := 1 - Real.sqrt (1 - beta * (1 - q^2))\n        let b : ℝ := Real.sqrt (1 - beta * (1 - q^2)) - Real.sqrt beta * q\n        Finset.sum (Finset.univ : Finset (Fin v → Fin 3)) fun c =>\n          if (∀ i j : Fin v, G.Adj i j → (c i).val + (c j).val ≤ 2) then\n            Finset.prod (Finset.univ : Finset (Fin v)) fun i =>\n              if c i = 0 then r else if c i = 1 then y else b\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the optimized three-class density\n$$f_T(G,\\beta)=\\sup_{0\\le q\\le 1}D_G(\\beta,q).$$",
+      "id": "full-parameter-supremum",
+      "lean_fragment": "      let fT : ℝ → ℝ := fun beta =>\n        sSup {t : ℝ | ∃ q : ℝ, q ∈ Set.Icc 0 1 ∧ t = tDensity beta q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Day and Sarkar's Conjecture Three asserts that, for every such graph $G$,\n$$\\lim_{\\beta\\to0^+}\\frac{f(G,\\beta)}{f_T(G,\\beta)}=1.$$",
+      "id": "positive-density-limit",
+      "lean_fragment": "      ∀ epsilon : ℝ, 0 < epsilon →\n        ∃ delta : ℝ, 0 < delta ∧\n          ∀ beta : ℝ, 0 < beta → beta ≤ 1 → beta < delta →\n            abs (f beta / fT beta - 1) < epsilon",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pattern graph is fixed before taking the sparse limit. Graphs are finite, undirected and simple, and the pattern graph may be disconnected or have isolated vertices. The host graphs range over every positive finite order, and homomorphisms may identify nonadjacent vertices. The closure in the profile is the ordinary Euclidean closure. The parameter $q$ is optimized separately at each density over the entire closed interval $[0,1]$. For every $\\beta\\in(0,1]$ the denominator is positive, since the all-yellow term at $q=1$ contributes $(\\sqrt\\beta)^v>0$. Thus the asserted asymptotic equivalence means that for every $\\varepsilon>0$ there exists $\\delta>0$ such that for every $0<\\beta\\le 1$ with $\\beta<\\delta$, the absolute difference between the displayed ratio and one is less than $\\varepsilon$.",
+      "id": "domain-and-denominator",
+      "lean_fragment": "      let fT : ℝ → ℝ := fun beta =>\n        sSup {t : ℝ | ∃ q : ℝ, q ∈ Set.Icc 0 1 ∧ t = tDensity beta q}\n      ∀ epsilon : ℝ, 0 < epsilon →\n        ∃ delta : ℝ, 0 < delta ∧\n          ∀ beta : ℝ, 0 < beta → beta ≤ 1 → beta < delta →\n            abs (f beta / fT beta - 1) < epsilon",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82f1765aac2d9e6db40ed9dfe26d3c8407012804",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target forms the closed profile from every nonempty finite simple host, takes the upper boundary at each density, and compares it with the supremum of the three-class density computed by the source paper’s finite weighting formula.",
+      "credit": "A. Nicholas Day and Amites Sarkar posed Conjecture Three in their 2019 preprint and proved the three-class density formula in Lemma One. The paper credits Janson, Oleszkiewicz and Ruciński with the earlier order-of-magnitude estimate.",
+      "motivation": "Determine whether the optimized three-class family gives the exact leading asymptotic value of the largest homomorphism density among all hosts as the positive edge density tends to zero.",
+      "statement": "Let $G$ be any finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, let $\\operatorname{hom}(G,H)$ count all adjacency-preserving maps from $V(G)$ to $V(H)$. Let $\\mathcal H$ be the class of all nonempty finite simple graphs. Define the profile\n$$P(G)=\\overline{\\left\\{\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G,H)}{n^v}\\right):H\\in\\mathcal H,\\ n=|V(H)|\\right\\}}.$$\nFor $\\beta\\in[0,1]$, define the upper profile boundary by\n$$f(G,\\beta)=\\sup\\{u\\in\\mathbb R:(\\beta,u)\\in P(G)\\}.$$\n\nFor $\\beta,q\\in[0,1]$, let $T_n^e(q)$, with $e=\\beta n^2/2$, be the asymptotic three-class graph family with yellow, red and blue vertex proportions\n$$y=\\sqrt\\beta\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt\\beta\\,q.$$\nThe yellow and red classes span cliques, the blue class is independent, and the red class is joined completely to each other class. There are no yellow-to-blue edges. Rounding the class sizes to integers does not affect the limiting density\n$$t(G,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G,T_n^e(q))}{n^v}.$$\nEquivalently, by Lemma One of the source, set $w_0=r$, $w_1=y$ and $w_2=b$. Then this limit equals\n$$D_G(\\beta,q)=\\sum_{\\substack{c:V(G)\\to\\{0,1,2\\}\\\\ c(i)+c(j)\\le 2\\quad(\\forall\\,ij\\in E(G))}}\\ \\prod_{i\\in V(G)}w_{c(i)}.$$\nDefine the optimized three-class density\n$$f_T(G,\\beta)=\\sup_{0\\le q\\le 1}D_G(\\beta,q).$$\n\nDay and Sarkar's Conjecture Three asserts that, for every such graph $G$,\n$$\\lim_{\\beta\\to0^+}\\frac{f(G,\\beta)}{f_T(G,\\beta)}=1.$$",
+      "title": "Day–Sarkar conjecture on sparse extremal homomorphism densities"
+    },
+    "zh": {
+      "contribution": "Lean 命题用所有非空有限简单宿主图构成闭密度轮廓，在每个边密度处取上边界，再与由原文有限权重和计算的三类图密度的上确界比较。",
+      "credit": "A. Nicholas Day 与 Amites Sarkar 在二〇一九年预印本中提出猜想三，并在引理一中证明三类图的密度公式。论文将早先的数量阶估计归功于 Janson、Oleszkiewicz 与 Ruciński。",
+      "motivation": "确定当正边密度趋于零时，优化后的三类图族是否给出所有宿主图所能达到的最大同态密度的精确渐近主项。",
+      "statement": "设 $G$ 为任意具有 $v$ 个顶点的有限带标号简单图。对每个具有 $n$ 个顶点、$e(H)$ 条边的非空有限简单宿主图 $H$，记 $\\operatorname{hom}(G,H)$ 为从 $V(G)$ 到 $V(H)$ 保持邻接关系的全部映射的数目。令 $\\mathcal H$ 为所有非空有限简单图组成的类。定义密度轮廓\n$$P(G)=\\overline{\\left\\{\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G,H)}{n^v}\\right):H\\in\\mathcal H,\\ n=|V(H)|\\right\\}}.$$\n对 $\\beta\\in[0,1]$，定义上轮廓边界\n$$f(G,\\beta)=\\sup\\{u\\in\\mathbb R:(\\beta,u)\\in P(G)\\}.$$\n\n对 $\\beta,q\\in[0,1]$，令 $e=\\beta n^2/2$，并考虑渐近三类图族 $T_n^e(q)$。黄、红、蓝三类顶点的比例分别为\n$$y=\\sqrt\\beta\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt\\beta\\,q.$$\n黄类和红类各自构成团，蓝类为独立集，且红类与其余两类分别完全相连。黄类与蓝类之间无边。将各类顶点数舍入为整数不影响极限密度\n$$t(G,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G,T_n^e(q))}{n^v}.$$\n由原文引理一，令 $w_0=r$、$w_1=y$、$w_2=b$，这个极限等于\n$$D_G(\\beta,q)=\\sum_{\\substack{c:V(G)\\to\\{0,1,2\\}\\\\ c(i)+c(j)\\le 2\\quad(\\forall\\,ij\\in E(G))}}\\ \\prod_{i\\in V(G)}w_{c(i)}.$$\n定义三类图族的最优密度\n$$f_T(G,\\beta)=\\sup_{0\\le q\\le 1}D_G(\\beta,q).$$\n\nDay 与 Sarkar 的猜想三断言，对每个这样的图 $G$，\n$$\\lim_{\\beta\\to0^+}\\frac{f(G,\\beta)}{f_T(G,\\beta)}=1.$$",
+      "title": "Day–Sarkar 关于稀疏极值同态密度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094526-852E-DaySarkarSparseExtremalHomomorphismDensities",
+  "review_scope": {
+    "boundary_cases": "The density approaches zero from above. The endpoint one is allowed in the density domain, and both parameter endpoints are included. Empty and edgeless patterns have density one under both definitions.",
+    "correspondence": {
+      "conclusion": "For each fixed pattern the unrestricted upper boundary divided by the best three-class density tends to one as positive edge density tends to zero.",
+      "correspondence": "Relabelling preserves both normalized coordinates. The ordered adjacency count is twice the edge count, and doubling the fractional weights preserves the source adjacency test and its weighted sum.",
+      "definitions": "Section Two defines homomorphisms and the three-class graphs. Lemma One identifies the density limit with a finite weighting sum. Section Five defines the closed profile and both extremal functions.",
+      "hypotheses": "The pattern is fixed and finite, with no connectedness or degree condition. Hosts are finite and of positive order. The limit uses positive edge densities and optimizes the parameter on the full closed unit interval.",
+      "reviewer": "site-review-uEytRQUpBYMg6X2Zu8lSD4fEntezuZ08z4qs79cI3RQ",
+      "scope": "The target captures the separately numbered sparse asymptotic conjecture of Day and Sarkar. The all-density value equality and monotonicity of an optimizing parameter are distinct assertions in the same section.",
+      "source_statement": "Conjecture Three on printed page fourteen of the first preprint asks for asymptotic equivalence of the upper profile boundary and the optimized three-class density for every labelled graph."
+    },
+    "dependencies": "The correspondence uses the original definitions, Lemma One and the Section Five profile. The frozen Lean code imports Mathlib for simple graphs, finite sums, the Euclidean topology, square roots and real suprema.",
+    "domains": "Pattern and host vertex sets are finite. Positive host order makes the normalizations defined. The profile lies in the real plane, and admissible densities and class parameters lie in the closed real unit interval.",
+    "nonvacuity": "At each positive density the quasi-clique endpoint supplies a positive all-yellow contribution, and limiting quasi-cliques supply points of the same edge density to the profile. Every positive threshold permits positive densities below it.",
+    "preparer": "site-publication-82f1765aac2d9e6db40ed9dfe26d3c8407012804",
+    "reviewer": "site-review-uEytRQUpBYMg6X2Zu8lSD4fEntezuZ08z4qs79cI3RQ",
+    "source_sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980",
+    "target_digest": "375d8ca61ddc81855563260072617f6b13d11675040c01567fe08986b311ee88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Nicholas Day",
+      "Amites Sarkar"
+    ],
+    "locator": "Section Five, printed page fourteen of the first preprint, Conjecture Three. The profile and its upper boundary are defined on printed page thirteen, the three-class optimum on page fourteen, the graph construction in Section Two on page four, and the density formula in Lemma One of Section Three on page five.",
+    "path": "README.md",
+    "prior_credit": "Day and Sarkar posed the conjecture in their first preprint in 2019. Their Section Four attributes the order-of-magnitude estimate for sparse extremal graph counts to Janson, Oleszkiewicz and Ruciński.",
+    "revision": "82f1765aac2d9e6db40ed9dfe26d3c8407012804",
+    "sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980"
+  },
+  "source_digest": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980",
+  "sources": {
+    "README.md": {
+      "sha256": "fdc24c09ca9a43c123f3b6c2089419b68a4274ba8997ff35daf82585e8a2e980"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (v : ℕ) (G : SimpleGraph (Fin v)),\n      let profile : Set (ℝ × ℝ) :=\n        closure {p : ℝ × ℝ | ∃ n : ℕ, 0 < n ∧ ∃ H : SimpleGraph (Fin n),\n          p = ((Nat.card {ij : Fin n × Fin n // H.Adj ij.1 ij.2} : ℝ) / (n : ℝ)^2,\n            (Nat.card {h : Fin v → Fin n // ∀ i j, G.Adj i j → H.Adj (h i) (h j)} : ℝ) /\n              (n : ℝ)^v)}\n      let f : ℝ → ℝ := fun beta => sSup {t : ℝ | (beta, t) ∈ profile}\n      let tDensity : ℝ → ℝ → ℝ := fun beta q =>\n        let y : ℝ := Real.sqrt beta * q\n        let r : ℝ := 1 - Real.sqrt (1 - beta * (1 - q^2))\n        let b : ℝ := Real.sqrt (1 - beta * (1 - q^2)) - Real.sqrt beta * q\n        Finset.sum (Finset.univ : Finset (Fin v → Fin 3)) fun c =>\n          if (∀ i j : Fin v, G.Adj i j → (c i).val + (c j).val ≤ 2) then\n            Finset.prod (Finset.univ : Finset (Fin v)) fun i =>\n              if c i = 0 then r else if c i = 1 then y else b\n          else 0\n      let fT : ℝ → ℝ := fun beta =>\n        sSup {t : ℝ | ∃ q : ℝ, q ∈ Set.Icc 0 1 ∧ t = tDensity beta q}\n      ∀ epsilon : ℝ, 0 < epsilon →\n        ∃ delta : ℝ, 0 < delta ∧\n          ∀ beta : ℝ, 0 < beta → beta ≤ 1 → beta < delta →\n            abs (f beta / fT beta - 1) < epsilon\n",
+    "state": "preparing",
+    "target_digest": "375d8ca61ddc81855563260072617f6b13d11675040c01567fe08986b311ee88"
+  },
+  "target_id": "proposition"
+}
